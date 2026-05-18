@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<!-- saved from url=(0054)file:///C:/Users/raque/Downloads/projeto-raquel_2.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeto Raquel</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #ffffff; --bg2: #f5f5f3; --bg3: #eeede9;
+    --text: #1a1a1a; --text2: #6b6b6b; --text3: #a0a0a0;
+    --border: rgba(0,0,0,0.12); --border2: rgba(0,0,0,0.2);
+    --radius: 8px; --radius-lg: 12px;
+    --purple: #7F77DD; --purple-bg: #EEEDFE; --purple-text: #3C3489;
+    --teal: #1D9E75; --teal-bg: #E1F5EE; --teal-text: #085041;
+    --coral: #D85A30; --coral-bg: #FAECE7; --coral-text: #4A1B0C;
+    --pink: #D4537E; --pink-bg: #FBEAF0; --pink-text: #4B1528;
+    --blue: #378ADD; --blue-bg: #E6F1FB; --blue-text: #042C53;
+    --green: #639922; --green-bg: #EAF3DE; --green-text: #173404;
+    --amber: #BA7517; --amber-bg: #FAEEDA; --amber-text: #412402;
+    --success: #1D9E75;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1c; --bg2: #252525; --bg3: #2e2e2e;
+      --text: #f0f0f0; --text2: #a0a0a0; --text3: #606060;
+      --border: rgba(255,255,255,0.1); --border2: rgba(255,255,255,0.2);
+      --purple-bg: #2a2847; --purple-text: #AFA9EC;
+      --teal-bg: #0d2e22; --teal-text: #5DCAA5;
+      --coral-bg: #2e1a0e; --coral-text: #F0997B;
+      --pink-bg: #2d1120; --pink-text: #ED93B1;
+      --blue-bg: #0d1e35; --blue-text: #85B7EB;
+      --green-bg: #192908; --green-text: #97C459;
+      --amber-bg: #2e1e06; --amber-text: #EF9F27;
+    }
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg3); color: var(--text); min-height: 100vh; }
+  .container { max-width: 680px; margin: 0 auto; padding: 0 16px 80px; }
+  .app-header { padding: 24px 0 0; }
+  .app-name { font-size: 12px; font-weight: 500; color: var(--text2); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+  .app-tagline { font-size: 22px; font-weight: 500; color: var(--text); margin-bottom: 20px; }
+  .tabs { display: flex; border-bottom: 0.5px solid var(--border); margin-bottom: 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tab { padding: 8px 13px; font-size: 13px; color: var(--text2); cursor: pointer; border: none; background: none; border-bottom: 2px solid transparent; margin-bottom: -0.5px; white-space: nowrap; flex-shrink: 0; }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--text); font-weight: 500; border-bottom: 2px solid var(--text); }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .nav-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .nav-lbl { font-size: 14px; font-weight: 500; color: var(--text); text-align: center; flex: 1; padding: 0 8px; }
+  .nav-btn { background: none; border: 0.5px solid var(--border2); border-radius: var(--radius); padding: 5px 12px; cursor: pointer; font-size: 13px; color: var(--text2); }
+  .nav-btn:hover { background: var(--bg2); }
+  .abtn { background: none; border: 0.5px solid var(--border2); border-radius: var(--radius); padding: 7px 14px; cursor: pointer; font-size: 13px; color: var(--text); display: inline-flex; align-items: center; gap: 5px; }
+  .abtn:hover { background: var(--bg2); }
+  .abtn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-row { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; align-items: center; }
+  .flash { font-size: 12px; color: var(--success); opacity: 0; transition: opacity 0.3s; }
+  .empty { text-align: center; color: var(--text3); font-size: 13px; padding: 1.5rem 0; }
+  .delbtn { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 15px; padding: 2px 4px; line-height: 1; }
+  .delbtn:hover { color: var(--text2); }
+  .hab-grid { display: grid; grid-template-columns: 140px repeat(7,1fr); gap: 1px; background: var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 12px; }
+  .hcell { background: var(--bg); padding: 6px 4px; display: flex; align-items: center; justify-content: center; min-height: 38px; }
+  .hcell.head { background: var(--bg2); font-size: 10px; color: var(--text2); font-weight: 500; flex-direction: column; gap: 1px; }
+  .hcell.today-col { background: var(--blue-bg); }
+  .hcell.hlabel { background: var(--bg2); justify-content: flex-start; padding: 6px 8px; gap: 6px; font-size: 11px; color: var(--text2); }
+  .chk { width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--border2); background: none; cursor: pointer; font-size: 11px; color: white; }
+  .week-pct { text-align: center; font-size: 13px; color: var(--text2); margin-bottom: 16px; }
+  .hab-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .hstat { background: var(--bg2); border-radius: var(--radius); padding: 10px 12px; }
+  .hstat-num { font-size: 20px; font-weight: 500; }
+  .hstat-lbl { font-size: 11px; color: var(--text2); margin-top: 2px; }
+  .reg-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  .reg-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px; }
+  .reg-card-full { grid-column: 1 / -1; }
+  .reg-card-title { font-size: 12px; color: var(--text2); margin-bottom: 10px; }
+  .reg-input-row { display: flex; align-items: center; gap: 8px; }
+  .reg-input-row input { width: 75px; border: 0.5px solid var(--border2); border-radius: var(--radius); padding: 6px 8px; font-size: 16px; font-weight: 500; font-family: inherit; color: var(--text); background: var(--bg); text-align: center; }
+  .reg-input-row input:focus { outline: none; border-color: var(--text2); }
+  .reg-unit { font-size: 13px; color: var(--text2); }
+  .reg-goal { font-size: 11px; color: var(--text3); margin-top: 6px; }
+  .reg-bar { height: 4px; background: var(--border); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+  .reg-bar-fill { height: 100%; border-radius: 2px; transition: width 0.3s; }
+  .hist-table { width: 100%; border-collapse: collapse; }
+  .hist-table th { font-size: 11px; color: var(--text3); font-weight: 500; padding: 4px 6px; text-align: center; }
+  .hist-table th:first-child { text-align: left; }
+  .hist-table td { padding: 7px 6px; font-size: 13px; text-align: center; border-top: 0.5px solid var(--border); }
+  .hist-table td:first-child { text-align: left; color: var(--text2); font-size: 12px; }
+  .hist-table td span { font-weight: 500; }
+  .hist-table td small { font-size: 11px; color: var(--text2); }
+  .mood-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+  .mood-pill { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 20px; padding: 4px 11px; font-size: 13px; cursor: pointer; color: var(--text2); }
+  .mood-pill.sel { border-color: transparent; font-weight: 500; }
+  .diary-ta { width: 100%; min-height: 100px; resize: vertical; border: 0.5px solid var(--border2); border-radius: var(--radius-lg); padding: 10px 12px; font-size: 14px; font-family: inherit; color: var(--text); background: var(--bg); line-height: 1.7; }
+  .diary-ta:focus { outline: none; border-color: var(--text2); }
+  .diary-ta::placeholder { color: var(--text3); }
+  .fix-box { margin-top: 8px; background: var(--teal-bg); border-radius: var(--radius-lg); padding: 10px 12px; font-size: 13px; color: var(--teal-text); line-height: 1.7; display: none; }
+  .fix-lbl { font-size: 11px; font-weight: 500; color: var(--teal); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .green-btn { background: none; border: 0.5px solid var(--teal); border-radius: var(--radius); padding: 5px 11px; font-size: 12px; color: var(--teal); cursor: pointer; margin-top: 6px; }
+  .green-btn:hover { background: var(--teal-bg); }
+  .entries-hdr { font-size: 13px; color: var(--text2); font-weight: 500; border-top: 0.5px solid var(--border); padding-top: 1rem; margin-top: 1.5rem; margin-bottom: 10px; }
+  .ecard { background: var(--bg2); border-radius: var(--radius-lg); padding: 10px 14px; margin-bottom: 8px; }
+  .etop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .edate { font-size: 11px; color: var(--text2); }
+  .etext { font-size: 13px; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
+  .epill { font-size: 11px; padding: 2px 8px; border-radius: 20px; }
+  .trk-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-bottom: 12px; }
+  .trkbtn { background: var(--bg); border: 0.5px solid var(--border2); border-radius: var(--radius-lg); padding: 12px; cursor: pointer; text-align: left; display: flex; align-items: center; gap: 10px; width: 100%; }
+  .trkbtn:hover { background: var(--bg2); }
+  .trkicon { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 17px; }
+  .trk-name { font-size: 13px; font-weight: 500; }
+  .trk-last { font-size: 11px; color: var(--text2); margin-top: 2px; }
+  .note-area { display: none; background: var(--bg2); border-radius: var(--radius-lg); padding: 12px; margin-bottom: 10px; }
+  .note-area.open { display: block; }
+  .note-lbl { font-size: 13px; color: var(--text2); margin-bottom: 6px; }
+  .note-area textarea { width: 100%; min-height: 55px; resize: none; border: 0.5px solid var(--border2); border-radius: var(--radius); padding: 7px 10px; font-size: 13px; font-family: inherit; color: var(--text); background: var(--bg); line-height: 1.6; }
+  .note-area textarea:focus { outline: none; border-color: var(--text2); }
+  .filter-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .fbtn { background: var(--bg2); border: 0.5px solid var(--border); border-radius: 20px; padding: 3px 10px; font-size: 12px; cursor: pointer; color: var(--text2); }
+  .fbtn.on { font-weight: 500; border-color: transparent; }
+  .log-row { display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; border-bottom: 0.5px solid var(--border); }
+  .log-row:last-child { border-bottom: none; }
+  .ldot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .lname { font-size: 13px; font-weight: 500; }
+  .ldate { font-size: 11px; color: var(--text2); }
+  .lnote { font-size: 12px; color: var(--text2); font-style: italic; margin-top: 2px; }
+  .career-section { margin-bottom: 28px; }
+  .career-section-title { font-size: 13px; font-weight: 500; color: var(--text2); margin-bottom: 12px; padding-bottom: 6px; border-bottom: 0.5px solid var(--border); }
+  .course-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px; margin-bottom: 10px; }
+  .course-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .course-name { font-size: 14px; font-weight: 500; flex: 1; }
+  .course-badge { font-size: 11px; padding: 3px 8px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+  .course-desc { font-size: 12px; color: var(--text2); line-height: 1.6; margin-bottom: 8px; }
+  .course-meta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .course-meta span { font-size: 11px; color: var(--text3); }
+  .course-link { font-size: 12px; color: var(--blue); text-decoration: none; margin-top: 6px; display: inline-block; }
+  .course-link:hover { text-decoration: underline; }
+  .progress-track { margin-top: 10px; }
+  .progress-label { font-size: 11px; color: var(--text2); margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .progress-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 2px; transition: width 0.3s; }
+  .status-select { font-size: 12px; border: 0.5px solid var(--border2); border-radius: var(--radius); padding: 3px 8px; background: var(--bg); color: var(--text); cursor: pointer; margin-top: 8px; font-family: inherit; }
+  .goal-card { background: var(--bg2); border-radius: var(--radius-lg); padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 10px; }
+  .goal-chk { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--border2); background: none; cursor: pointer; flex-shrink: 0; font-size: 10px; color: white; margin-top: 1px; }
+  .goal-text { font-size: 13px; line-height: 1.6; flex: 1; }
+  .goal-text.done-text { text-decoration: line-through; color: var(--text3); }
+  .add-goal-row { display: flex; gap: 8px; margin-top: 8px; }
+  .add-goal-row input { flex: 1; border: 0.5px solid var(--border2); border-radius: var(--radius); padding: 7px 10px; font-size: 13px; font-family: inherit; color: var(--text); background: var(--bg); }
+  .add-goal-row input:focus { outline: none; border-color: var(--text2); }
+  .add-goal-row input::placeholder { color: var(--text3); }
+  .stat-mini { background: var(--bg2); border-radius: var(--radius); padding: 12px; }
+  .stat-mini-num { font-size: 20px; font-weight: 500; }
+  .stat-mini-lbl { font-size: 11px; color: var(--text2); margin-top: 2px; }
+  @keyframes spin { from{transform:rotate(0deg);}to{transform:rotate(360deg);} }
+  .spinning { animation: spin 1s linear infinite; display: inline-block; }
+  @media (max-width: 480px) {
+    .hab-grid { grid-template-columns: 110px repeat(7,1fr); }
+    .hcell.hlabel { font-size: 10px; padding: 6px 4px; }
+    .reg-cards { grid-template-columns: 1fr; }
+    .reg-card-full { grid-column: 1; }
+    .hab-stats { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="app-header">
+    <div class="app-name">Projeto Raquel</div>
+    <div class="app-tagline" id="app-greeting">Boa tarde, Raquel</div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(&#39;habits&#39;)">✓ Hábitos</button>
+    <button class="tab" onclick="showTab(&#39;registro&#39;)">📋 Registro</button>
+    <button class="tab" onclick="showTab(&#39;diary&#39;)">✏️ Diário</button>
+    <button class="tab" onclick="showTab(&#39;tracker&#39;)">♡ Saúde</button>
+    <button class="tab" onclick="showTab(&#39;career&#39;)">🎓 Carreira</button>
+  </div>
+  <div id="screen-habits" class="screen active"><div class="nav-row"><button class="nav-btn" onclick="weekOff--;renderHabits()">← Ant.</button><span class="nav-lbl">18 de mai. – 24 de mai.</span><button class="nav-btn" onclick="weekOff++;renderHabits()">Próx. →</button></div><div class="hab-grid"><div class="hcell head">Hábito</div><div class="hcell head today-col"><span style="font-size:10px;color:var(--blue);font-weight:500">Seg</span><span style="font-size:13px;font-weight:500;color:var(--blue)">18</span></div><div class="hcell head"><span style="font-size:10px;">Ter</span><span style="font-size:13px;font-weight:500;">19</span></div><div class="hcell head"><span style="font-size:10px;">Qua</span><span style="font-size:13px;font-weight:500;">20</span></div><div class="hcell head"><span style="font-size:10px;">Qui</span><span style="font-size:13px;font-weight:500;">21</span></div><div class="hcell head"><span style="font-size:10px;">Sex</span><span style="font-size:13px;font-weight:500;">22</span></div><div class="hcell head"><span style="font-size:10px;">Sáb</span><span style="font-size:13px;font-weight:500;">23</span></div><div class="hcell head"><span style="font-size:10px;">Dom</span><span style="font-size:13px;font-weight:500;">24</span></div><div class="hcell hlabel">🌙 Dormir bem</div><div class="hcell today-col"><button class="chk" onclick="toggleChk(&#39;sleep&#39;,&#39;2026-05-18&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;sleep&#39;,&#39;2026-05-19&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;sleep&#39;,&#39;2026-05-20&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;sleep&#39;,&#39;2026-05-21&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;sleep&#39;,&#39;2026-05-22&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;sleep&#39;,&#39;2026-05-23&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;sleep&#39;,&#39;2026-05-24&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell hlabel">🥗 Proteína + fibra</div><div class="hcell today-col"><button class="chk" onclick="toggleChk(&#39;protein&#39;,&#39;2026-05-18&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;protein&#39;,&#39;2026-05-19&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;protein&#39;,&#39;2026-05-20&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;protein&#39;,&#39;2026-05-21&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;protein&#39;,&#39;2026-05-22&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;protein&#39;,&#39;2026-05-23&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;protein&#39;,&#39;2026-05-24&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell hlabel">🏃 Malhar 30 min</div><div class="hcell today-col"><button class="chk" onclick="toggleChk(&#39;workout&#39;,&#39;2026-05-18&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;workout&#39;,&#39;2026-05-19&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;workout&#39;,&#39;2026-05-20&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;workout&#39;,&#39;2026-05-21&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;workout&#39;,&#39;2026-05-22&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;workout&#39;,&#39;2026-05-23&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;workout&#39;,&#39;2026-05-24&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell hlabel">♡ Meditar</div><div class="hcell today-col"><button class="chk" onclick="toggleChk(&#39;meditate&#39;,&#39;2026-05-18&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;meditate&#39;,&#39;2026-05-19&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;meditate&#39;,&#39;2026-05-20&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;meditate&#39;,&#39;2026-05-21&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;meditate&#39;,&#39;2026-05-22&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;meditate&#39;,&#39;2026-05-23&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;meditate&#39;,&#39;2026-05-24&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell hlabel">📞 Ligar pra amiga</div><div class="hcell today-col"><button class="chk" onclick="toggleChk(&#39;friend&#39;,&#39;2026-05-18&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;friend&#39;,&#39;2026-05-19&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;friend&#39;,&#39;2026-05-20&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;friend&#39;,&#39;2026-05-21&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;friend&#39;,&#39;2026-05-22&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;friend&#39;,&#39;2026-05-23&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;friend&#39;,&#39;2026-05-24&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell hlabel">🎵 Hobbie (só meu)</div><div class="hcell today-col"><button class="chk" onclick="toggleChk(&#39;hobby&#39;,&#39;2026-05-18&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;hobby&#39;,&#39;2026-05-19&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;hobby&#39;,&#39;2026-05-20&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;hobby&#39;,&#39;2026-05-21&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;hobby&#39;,&#39;2026-05-22&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;hobby&#39;,&#39;2026-05-23&#39;)" style="background:none;border-color:var(--border2)"></button></div><div class="hcell"><button class="chk" onclick="toggleChk(&#39;hobby&#39;,&#39;2026-05-24&#39;)" style="background:none;border-color:var(--border2)"></button></div></div><p class="week-pct">0 de 6 hábitos — 0%</p><div class="hab-stats"><div class="hstat"><div class="hstat-num">0<span style="font-size:12px;color:var(--text2)">/7</span></div><div class="hstat-lbl">🌙 Dormir bem</div></div><div class="hstat"><div class="hstat-num">0<span style="font-size:12px;color:var(--text2)">/7</span></div><div class="hstat-lbl">🥗 Proteína + fibra</div></div><div class="hstat"><div class="hstat-num">0<span style="font-size:12px;color:var(--text2)">/7</span></div><div class="hstat-lbl">🏃 Malhar 30 min</div></div><div class="hstat"><div class="hstat-num">0<span style="font-size:12px;color:var(--text2)">/7</span></div><div class="hstat-lbl">♡ Meditar</div></div><div class="hstat"><div class="hstat-num">0<span style="font-size:12px;color:var(--text2)">/7</span></div><div class="hstat-lbl">📞 Ligar pra amiga</div></div><div class="hstat"><div class="hstat-num">0<span style="font-size:12px;color:var(--text2)">/7</span></div><div class="hstat-lbl">🎵 Hobbie (só meu)</div></div></div></div>
+  <div id="screen-registro" class="screen"></div>
+  <div id="screen-diary" class="screen"></div>
+  <div id="screen-tracker" class="screen"></div>
+  <div id="screen-career" class="screen"></div>
+</div>
+<script>
+const HABITS=[
+  {id:'sleep',   label:'Dormir bem',       icon:'🌙',color:'#7F77DD'},
+  {id:'protein', label:'Proteína + fibra', icon:'🥗',color:'#1D9E75'},
+  {id:'workout', label:'Malhar 30 min',    icon:'🏃',color:'#D85A30'},
+  {id:'meditate',label:'Meditar',          icon:'♡', color:'#D4537E'},
+  {id:'friend',  label:'Ligar pra amiga',  icon:'📞',color:'#378ADD'},
+  {id:'hobby',   label:'Hobbie (só meu)',  icon:'🎵',color:'#639922'},
+];
+const DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+const MOODS=[
+  {label:'Leve',   bg:'var(--teal-bg)', color:'var(--teal-text)'},
+  {label:'Bem',    bg:'var(--green-bg)',color:'var(--green-text)'},
+  {label:'Normal', bg:'var(--bg3)',     color:'var(--text2)'},
+  {label:'Ansiosa',bg:'var(--amber-bg)',color:'var(--amber-text)'},
+  {label:'Pesada', bg:'var(--pink-bg)', color:'var(--pink-text)'},
+  {label:'Triste', bg:'var(--blue-bg)', color:'var(--blue-text)'},
+];
+const TRKTYPES={
+  menstruation:{label:'Menstruação',color:'#D4537E',bg:'var(--pink-bg)',icon:'💧'},
+  sex:         {label:'Sexo',       color:'#7F77DD',bg:'var(--purple-bg)',icon:'♡'},
+  migraine:    {label:'Enxaqueca',  color:'#D85A30',bg:'var(--coral-bg)',icon:'⚡'},
+  alcohol:     {label:'Álcool',     color:'#BA7517',bg:'var(--amber-bg)',icon:'🍷'},
+};
+const COURSES=[
+  {id:'six-sigma',name:'Six Sigma Green Belt',badge:'Certificação',badgeBg:'var(--blue-bg)',badgeColor:'var(--blue-text)',desc:'Metodologia de melhoria de processos industriais. Muito valorizada na indústria química e de manufatura. Aumenta bastante o valor de mercado.',platform:'ASQ / Coursera',duration:'3–6 meses',level:'Intermediário',url:'https://www.coursera.org/learn/six-sigma-green-belt'},
+  {id:'process-safety',name:'Process Safety Management (PSM)',badge:'Segurança',badgeBg:'var(--coral-bg)',badgeColor:'var(--coral-text)',desc:'Gestão de segurança em processos químicos. Exigida em muitas plantas industriais e abre portas para cargos de liderança técnica.',platform:'AIChE / CCPS',duration:'2–4 meses',level:'Intermediário',url:'https://www.aiche.org/ccps'},
+  {id:'aspen',name:'Aspen Plus / Hysys',badge:'Software',badgeBg:'var(--purple-bg)',badgeColor:'var(--purple-text)',desc:'Simulação de processos químicos. Essencial para engenharia de processos e projetos. Diferencial enorme no currículo.',platform:'AspenTech / Udemy',duration:'1–3 meses',level:'Todos os níveis',url:'https://www.udemy.com/topic/aspen-plus/'},
+  {id:'python',name:'Python para Engenharia',badge:'Dados',badgeBg:'var(--green-bg)',badgeColor:'var(--green-text)',desc:'Análise de dados de processo, automação e machine learning aplicado à indústria. Habilidade cada vez mais exigida.',platform:'Coursera / DataCamp',duration:'2–4 meses',level:'Iniciante',url:'https://www.coursera.org/learn/python'},
+  {id:'pmp',name:'PMP — Gestão de Projetos',badge:'Gestão',badgeBg:'var(--amber-bg)',badgeColor:'var(--amber-text)',desc:'Certificação internacional de gestão de projetos. Ideal para crescer para coordenação de projetos de engenharia.',platform:'PMI',duration:'4–6 meses',level:'Intermediário',url:'https://www.pmi.org/certifications/project-management-pmp'},
+  {id:'iso',name:'ISO 9001 / Gestão da Qualidade',badge:'Qualidade',badgeBg:'var(--teal-bg)',badgeColor:'var(--teal-text)',desc:'Gestão de qualidade industrial. Muito usada em plantas químicas, farmacêuticas e de alimentos. Complementa bem o Six Sigma.',platform:'Bureau Veritas / Udemy',duration:'1–2 meses',level:'Iniciante',url:'https://www.udemy.com/topic/iso-9001/'},
+];
+
+let weekOff=0,regDateOff=0,selMood=null,selTrk=null,trkFilter='all';
+let checks=JSON.parse(localStorage.getItem('rq_checks')||'{}');
+let diary=JSON.parse(localStorage.getItem('rq_diary')||'[]');
+let logs=JSON.parse(localStorage.getItem('rq_logs')||'[]');
+let regs=JSON.parse(localStorage.getItem('rq_regs')||'{}');
+let courseStatus=JSON.parse(localStorage.getItem('rq_cstatus')||'{}');
+let goals=JSON.parse(localStorage.getItem('rq_goals')||'[]');
+
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function dk(d){return d.toISOString().slice(0,10);}
+function weekDates(off){const now=new Date(),day=now.getDay();const mon=new Date(now);mon.setDate(now.getDate()-(day===0?6:day-1)+off*7);return Array.from({length:7},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d;});}
+function fmtWeek(dates){const o={day:'numeric',month:'short'};return dates[0].toLocaleDateString('pt-BR',o)+' – '+dates[6].toLocaleDateString('pt-BR',o);}
+function fmtShort(iso){const d=new Date(iso);const today=new Date();today.setHours(0,0,0,0);const dd=new Date(d);dd.setHours(0,0,0,0);const diff=Math.round((today-dd)/86400000);const t=d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});if(diff===0)return'Hoje, '+t;if(diff===1)return'Ontem, '+t;return d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'})+', '+t;}
+function fmtRegDate(d){return d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});}
+function showFlash(id){const el=document.getElementById(id);if(el){el.style.opacity='1';setTimeout(()=>el.style.opacity='0',1500);}}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function showTab(t){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelector(`.tab[onclick="showTab('${t}')"]`).classList.add('active');
+  document.getElementById('screen-'+t).classList.add('active');
+  if(t==='habits')renderHabits();if(t==='registro')renderRegistro();
+  if(t==='diary')renderDiary();if(t==='tracker')renderTracker();if(t==='career')renderCareer();
+}
+
+function renderHabits(){
+  const dates=weekDates(weekOff),todayStr=dk(new Date());
+  let h=`<div class="nav-row"><button class="nav-btn" onclick="weekOff--;renderHabits()">← Ant.</button><span class="nav-lbl">${fmtWeek(dates)}</span><button class="nav-btn" onclick="weekOff++;renderHabits()">Próx. →</button></div><div class="hab-grid"><div class="hcell head">Hábito</div>`;
+  dates.forEach((d,i)=>{const isT=dk(d)===todayStr;h+=`<div class="hcell head${isT?' today-col':''}"><span style="font-size:10px;${isT?'color:var(--blue);font-weight:500':''}">${DAYS[i]}</span><span style="font-size:13px;font-weight:500;${isT?'color:var(--blue)':''}">${d.getDate()}</span></div>`;});
+  HABITS.forEach(hab=>{
+    h+=`<div class="hcell hlabel">${hab.icon} ${hab.label}</div>`;
+    dates.forEach(d=>{const ds=dk(d),key=hab.id+'_'+ds,done=!!checks[key],isT=ds===todayStr;h+=`<div class="hcell${isT?' today-col':''}"><button class="chk" onclick="toggleChk('${hab.id}','${ds}')" style="background:${done?hab.color:'none'};border-color:${done?hab.color:'var(--border2)'}">${done?'✓':''}</button></div>`;});
+  });
+  h+='</div>';
+  let tot=0,poss=0;const today=new Date();today.setHours(0,0,0,0);
+  HABITS.forEach(hab=>dates.forEach(d=>{const dObj=new Date(dk(d));dObj.setHours(0,0,0,0);if(dObj<=today||weekOff<0){poss++;if(checks[hab.id+'_'+dk(d)])tot++;}}));
+  h+=`<p class="week-pct">${tot} de ${poss} hábitos — ${poss>0?Math.round(tot/poss*100):0}%</p><div class="hab-stats">`;
+  HABITS.forEach(hab=>{let c=0;dates.forEach(d=>{if(checks[hab.id+'_'+dk(d)])c++;});h+=`<div class="hstat"><div class="hstat-num">${c}<span style="font-size:12px;color:var(--text2)">/7</span></div><div class="hstat-lbl">${hab.icon} ${hab.label}</div></div>`;});
+  h+='</div>';document.getElementById('screen-habits').innerHTML=h;
+}
+function toggleChk(habId,ds){const key=habId+'_'+ds;checks[key]=!checks[key];sv('rq_checks',checks);renderHabits();}
+
+function renderRegistro(){
+  const d=new Date();d.setDate(d.getDate()+regDateOff);const ds=dk(d);const r=regs[ds]||{sleep:'',protein:'',fiber:''};
+  const sp=Math.min(100,Math.round((parseFloat(r.sleep)||0)/8*100));const pp=Math.min(100,Math.round((parseFloat(r.protein)||0)/100*100));const fp=Math.min(100,Math.round((parseFloat(r.fiber)||0)/25*100));
+  const histKeys=Object.keys(regs).sort((a,b)=>b.localeCompare(a)).slice(0,10);
+  const histHtml=histKeys.length===0?`<div class="empty">Nenhum registro ainda.</div>`:`<table class="hist-table"><tr><th>Data</th><th>🌙 Sono</th><th>🥗 Proteína</th><th>🌿 Fibra</th></tr>`+histKeys.map(k=>{const rv=regs[k];const lbl=new Date(k+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'short'});return`<tr><td>${lbl}</td><td>${rv.sleep?`<span>${rv.sleep}</span><small>h</small>`:'—'}</td><td>${rv.protein?`<span>${rv.protein}</span><small>g</small>`:'—'}</td><td>${rv.fiber?`<span>${rv.fiber}</span><small>g</small>`:'—'}</td></tr>`;}).join('')+'</table>';
+  document.getElementById('screen-registro').innerHTML=`<div class="nav-row"><button class="nav-btn" onclick="regDateOff--;renderRegistro()">←</button><span class="nav-lbl">${regDateOff===0?'Hoje — ':''}${fmtRegDate(d)}</span><button class="nav-btn" onclick="if(regDateOff<0){regDateOff++;renderRegistro()}" ${regDateOff===0?'style="opacity:0.3;cursor:default"':''}>→</button></div>
+  <div class="reg-cards">
+    <div class="reg-card"><div class="reg-card-title">🌙 Sono</div><div class="reg-input-row"><input type="number" id="inp-sleep" min="0" max="24" step="0.5" value="${r.sleep}" placeholder="0" oninput="updateBar('sleep',this.value,8,'var(--purple)')"><span class="reg-unit">horas</span></div><div class="reg-bar"><div class="reg-bar-fill" id="bar-sleep" style="width:${sp}%;background:var(--purple)"></div></div><div class="reg-goal">Meta: 8h</div></div>
+    <div class="reg-card"><div class="reg-card-title">🥗 Proteína</div><div class="reg-input-row"><input type="number" id="inp-protein" min="0" max="400" step="1" value="${r.protein}" placeholder="0" oninput="updateBar('protein',this.value,100,'var(--teal)')"><span class="reg-unit">gramas</span></div><div class="reg-bar"><div class="reg-bar-fill" id="bar-protein" style="width:${pp}%;background:var(--teal)"></div></div><div class="reg-goal">Meta: 100g</div></div>
+    <div class="reg-card reg-card-full"><div class="reg-card-title">🌿 Fibra</div><div class="reg-input-row"><input type="number" id="inp-fiber" min="0" max="100" step="1" value="${r.fiber}" placeholder="0" oninput="updateBar('fiber',this.value,25,'var(--green)')"><span class="reg-unit">gramas</span></div><div class="reg-bar"><div class="reg-bar-fill" id="bar-fiber" style="width:${fp}%;background:var(--green)"></div></div><div class="reg-goal">Meta: 25g</div></div>
+  </div>
+  <div class="btn-row" style="margin-bottom:24px"><button class="abtn" onclick="saveRegistro('${ds}')">💾 Salvar dia</button><span class="flash" id="reg-flash">Salvo ✓</span></div>
+  <div style="border-top:0.5px solid var(--border);padding-top:16px"><div style="font-size:13px;color:var(--text2);font-weight:500;margin-bottom:10px">Histórico recente</div>${histHtml}</div>`;
+}
+function updateBar(id,val,meta,color){const pct=Math.min(100,Math.round((parseFloat(val)||0)/meta*100));const b=document.getElementById('bar-'+id);if(b)b.style.width=pct+'%';}
+function saveRegistro(ds){regs[ds]={sleep:document.getElementById('inp-sleep')?.value||'',protein:document.getElementById('inp-protein')?.value||'',fiber:document.getElementById('inp-fiber')?.value||''};sv('rq_regs',regs);showFlash('reg-flash');setTimeout(()=>renderRegistro(),1300);}
+
+function renderDiary(){
+  const todayFmt=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  const moodHtml=MOODS.map((m,i)=>`<button class="mood-pill${selMood===i?' sel':''}" onclick="selMood=${selMood===i?'null':i};renderDiary()" style="${selMood===i?`background:${m.bg};color:${m.color};border-color:transparent`:''}">${m.label}</button>`).join('');
+  const entriesHtml=diary.length===0?`<div class="empty">Nenhuma entrada ainda. Escreve a primeira!</div>`:diary.map(e=>{const m=e.moodIdx!=null?MOODS[e.moodIdx]:null;return`<div class="ecard"><div class="etop"><span class="edate">${fmtShort(e.date)}</span><div style="display:flex;align-items:center;gap:6px">${m?`<span class="epill" style="background:${m.bg};color:${m.color}">${m.label}</span>`:''}<button class="delbtn" onclick="delDiary(${e.id})">🗑</button></div></div><div class="etext">${esc(e.text)}</div></div>`;}).join('');
+  document.getElementById('screen-diary').innerHTML=`<div style="font-size:13px;color:var(--text2);margin-bottom:10px">${todayFmt}</div><div class="mood-row">${moodHtml}</div><textarea class="diary-ta" id="diary-ta" placeholder="Como você está se sentindo?"></textarea><div class="fix-box" id="fix-box"><div class="fix-lbl">Texto corrigido</div><div id="fix-text"></div><button class="green-btn" onclick="useFixed()">Usar este texto</button></div><div class="btn-row"><button class="abtn" id="fix-btn" onclick="fixDiary()">✦ Corrigir português</button><button class="abtn" onclick="saveDiary()">💾 Salvar</button><span class="flash" id="diary-flash">Salvo ✓</span></div><div class="entries-hdr">${diary.length} entrada${diary.length!==1?'s':''}</div>${entriesHtml}`;
+}
+async function fixDiary(){
+  const ta=document.getElementById('diary-ta');const text=ta?ta.value.trim():'';if(!text)return;
+  const btn=document.getElementById('fix-btn');btn.disabled=true;btn.textContent='Corrigindo...';document.getElementById('fix-box').style.display='none';
+  try{const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:'Você é um corretor de português brasileiro. Corrija apenas ortografia, acentuação e gramática. Mantenha o mesmo tom e estilo. Retorne apenas o texto corrigido, sem comentários.',messages:[{role:'user',content:text}]})});const data=await res.json();const fixed=data.content?.[0]?.text||'';document.getElementById('fix-text').textContent=fixed&&fixed!==text?fixed:'Nenhum erro encontrado!';document.getElementById('fix-box').style.display='block';}
+  catch(e){document.getElementById('fix-text').textContent='Não foi possível corrigir agora.';document.getElementById('fix-box').style.display='block';}
+  btn.disabled=false;btn.textContent='✦ Corrigir português';
+}
+function useFixed(){const ft=document.getElementById('fix-text');const ta=document.getElementById('diary-ta');if(ft&&ta&&!['Nenhum erro encontrado!','Não foi possível corrigir agora.'].includes(ft.textContent))ta.value=ft.textContent;document.getElementById('fix-box').style.display='none';}
+function saveDiary(){const ta=document.getElementById('diary-ta');const text=ta?ta.value.trim():'';if(!text)return;diary.unshift({id:Date.now(),date:new Date().toISOString(),text,moodIdx:selMood});sv('rq_diary',diary);selMood=null;showFlash('diary-flash');setTimeout(()=>renderDiary(),200);}
+function delDiary(id){if(confirm('Apagar esta entrada?')){diary=diary.filter(e=>e.id!==id);sv('rq_diary',diary);renderDiary();}}
+
+function lastTrk(type){const found=logs.filter(l=>l.type===type);return found.length?'Último: '+fmtShort(found[0].date):'Nenhum registro';}
+function renderTracker(){
+  const tGrid=Object.entries(TRKTYPES).map(([k,t])=>`<button class="trkbtn" onclick="openTrk('${k}')"><div class="trkicon" style="background:${t.bg}">${t.icon}</div><div><div class="trk-name">${t.label}</div><div class="trk-last">${lastTrk(k)}</div></div></button>`).join('');
+  const filtersHtml=[{key:'all',label:'Todos'},...Object.entries(TRKTYPES).map(([k,t])=>({key:k,label:t.label,color:t.color,bg:t.bg}))].map(f=>`<button class="fbtn${trkFilter===f.key?' on':''}" onclick="setTF('${f.key}')" style="${trkFilter===f.key&&f.key!=='all'?`background:${f.bg};color:${f.color}`:trkFilter===f.key?'background:var(--bg3);color:var(--text)':''}">${f.label}</button>`).join('');
+  const filtered=trkFilter==='all'?logs:logs.filter(l=>l.type===trkFilter);
+  const histHtml=filtered.length===0?`<div class="empty">Nenhum registro ainda.</div>`:filtered.map(l=>{const t=TRKTYPES[l.type];return`<div class="log-row"><div class="ldot" style="background:${t.color}"></div><div style="flex:1"><div class="lname">${t.label}</div><div class="ldate">${fmtShort(l.date)}</div>${l.note?`<div class="lnote">${esc(l.note)}</div>`:''}</div><button class="delbtn" onclick="delLog(${l.id})">🗑</button></div>`;}).join('');
+  document.getElementById('screen-tracker').innerHTML=`<div class="trk-grid">${tGrid}</div><div class="note-area${selTrk?' open':''}" id="note-area"><div class="note-lbl">${selTrk?TRKTYPES[selTrk].label+' — observação (opcional)':''}</div><textarea id="note-ta" placeholder="Ex: intensidade, como você estava..."></textarea><div class="btn-row"><button class="abtn" onclick="confirmLog()">✓ Registrar</button><button style="background:none;border:none;cursor:pointer;font-size:13px;color:var(--text2);padding:7px 8px" onclick="selTrk=null;renderTracker()">Cancelar</button><span class="flash" id="trk-flash">Registrado ✓</span></div></div><div style="border-top:0.5px solid var(--border);padding-top:16px;margin-top:8px"><div style="font-size:13px;color:var(--text2);font-weight:500;margin-bottom:10px">Histórico</div><div class="filter-row">${filtersHtml}</div>${histHtml}</div>`;
+  if(selTrk)setTimeout(()=>document.getElementById('note-ta')?.focus(),50);
+}
+function openTrk(type){selTrk=type;renderTracker();}
+function confirmLog(){if(!selTrk)return;const note=document.getElementById('note-ta')?.value.trim()||'';logs.unshift({id:Date.now(),type:selTrk,date:new Date().toISOString(),note});sv('rq_logs',logs);showFlash('trk-flash');setTimeout(()=>{selTrk=null;renderTracker();},1000);}
+function delLog(id){if(confirm('Apagar este registro?')){logs=logs.filter(l=>l.id!==id);sv('rq_logs',logs);renderTracker();}}
+function setTF(f){trkFilter=f;renderTracker();}
+
+function renderCareer(){
+  const completedCount=COURSES.filter(c=>(courseStatus[c.id]||'')==='done').length;
+  const studyingCount=COURSES.filter(c=>(courseStatus[c.id]||'')==='studying').length;
+  const STATUS_LABELS={'':'Não iniciado','studying':'📖 Estudando','done':'✅ Concluído','paused':'⏸ Pausado'};
+  const STATUS_COLORS={'':'var(--text3)','studying':'var(--blue)','done':'var(--teal)','paused':'var(--amber)'};
+  const coursesHtml=COURSES.map(c=>{const status=courseStatus[c.id]||'';const pct=status==='done'?100:status==='studying'?50:0;
+    return`<div class="course-card"><div class="course-top"><div class="course-name">${c.name}</div><span class="course-badge" style="background:${c.badgeBg};color:${c.badgeColor}">${c.badge}</span></div><div class="course-desc">${c.desc}</div><div class="course-meta"><span>🏛 ${c.platform}</span><span>⏱ ${c.duration}</span><span>📊 ${c.level}</span></div><a class="course-link" href="${c.url}" target="_blank">Ver curso →</a><div class="progress-track"><div class="progress-label"><span style="color:${STATUS_COLORS[status]}">${STATUS_LABELS[status]}</span><span>${pct}%</span></div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%;background:${STATUS_COLORS[status]||'var(--border2)'}"></div></div><select class="status-select" onchange="setCourseStatus('${c.id}',this.value)"><option value="" ${status===''?'selected':''}>Não iniciado</option><option value="studying" ${status==='studying'?'selected':''}>📖 Estudando</option><option value="done" ${status==='done'?'selected':''}>✅ Concluído</option><option value="paused" ${status==='paused'?'selected':''}>⏸ Pausado</option></select></div></div>`;}).join('');
+  const goalsHtml=goals.length===0?`<div class="empty">Adiciona seu primeiro objetivo abaixo.</div>`:goals.map(g=>`<div class="goal-card"><button class="goal-chk" onclick="toggleGoal(${g.id})" style="background:${g.done?'var(--teal)':'none'};border-color:${g.done?'var(--teal)':'var(--border2)'}">${g.done?'✓':''}</button><div class="goal-text${g.done?' done-text':''}">${esc(g.text)}</div><button class="delbtn" onclick="delGoal(${g.id})">🗑</button></div>`).join('');
+  document.getElementById('screen-career').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:24px">
+      <div class="stat-mini"><div class="stat-mini-num">${COURSES.length}</div><div class="stat-mini-lbl">Cursos sugeridos</div></div>
+      <div class="stat-mini" style="background:var(--blue-bg)"><div class="stat-mini-num" style="color:var(--blue)">${studyingCount}</div><div class="stat-mini-lbl" style="color:var(--blue-text)">Estudando agora</div></div>
+      <div class="stat-mini" style="background:var(--teal-bg)"><div class="stat-mini-num" style="color:var(--teal)">${completedCount}</div><div class="stat-mini-lbl" style="color:var(--teal-text)">Concluídos</div></div>
+    </div>
+    <div class="career-section"><div class="career-section-title">🎓 Cursos e certificações recomendados</div>${coursesHtml}</div>
+    <div class="career-section"><div class="career-section-title">🎯 Meus objetivos de carreira</div>${goalsHtml}
+      <div class="add-goal-row"><input type="text" id="goal-input" placeholder="Ex: tirar certificação Six Sigma até dezembro..." maxlength="200" onkeydown="if(event.key==='Enter')addGoal()"><button class="abtn" onclick="addGoal()">+ Adicionar</button></div>
+    </div>`;
+}
+function setCourseStatus(id,val){courseStatus[id]=val;sv('rq_cstatus',courseStatus);renderCareer();}
+function addGoal(){const inp=document.getElementById('goal-input');const text=inp?inp.value.trim():'';if(!text)return;goals.push({id:Date.now(),text,done:false});sv('rq_goals',goals);inp.value='';renderCareer();}
+function toggleGoal(id){const g=goals.find(g=>g.id===id);if(g){g.done=!g.done;sv('rq_goals',goals);renderCareer();}}
+function delGoal(id){if(confirm('Apagar este objetivo?')){goals=goals.filter(g=>g.id!==id);sv('rq_goals',goals);renderCareer();}}
+
+const hr=new Date().getHours();
+document.getElementById('app-greeting').textContent=hr<12?'Bom dia, Raquel':hr<18?'Boa tarde, Raquel':'Boa noite, Raquel';
+renderHabits();
+</script>
+
+
+</body></html>
